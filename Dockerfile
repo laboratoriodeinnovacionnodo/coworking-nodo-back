@@ -32,4 +32,4 @@ COPY --from=builder /app/package.json ./package.json
 
 EXPOSE 3550
 
-CMD ["node", "dist/src/main.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/src/main.js"]

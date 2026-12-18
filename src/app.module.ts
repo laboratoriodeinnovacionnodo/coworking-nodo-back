@@ -7,6 +7,7 @@ import { UsuarioModule } from './usuario/usuario.module';
 import { ReservaModule } from './reserva/reserva.module';
 import { PrismaModule } from 'prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
+import { PantallaModule } from './pantalla/pantalla.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { AuthModule } from './auth/auth.module';
     ReservaModule,
     AuthModule,
     OcupacionModule,
+    PantallaModule,
   ],
 })
 export class AppModule {}

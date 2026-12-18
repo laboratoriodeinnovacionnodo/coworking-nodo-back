@@ -40,6 +40,17 @@ enum ZonaArea {
   SEMICIRCULOS_NEGROS
 }
 
+enum Ala {
+  ALA1
+  ALA2
+}
+
+enum TipoContenido {
+  IMAGEN
+  VIDEO
+  WEB
+}
+
 enum Recepcion {
   MANANA
   INTERMEDIO
@@ -126,4 +137,31 @@ model OcupacionArea {
   area        Area      @relation(fields: [areaId], references: [id])
 
   @@id([ocupacionId, areaId])
+}
+
+// Pantallas (tótems / monitores / smart TVs) que se gestionan desde recepción
+model Pantalla {
+  id        Int            @id @default(autoincrement())
+  nombre    String
+  ala       Ala
+  slug      String         @unique // identificador público no adivinable usado en la URL de la TV
+  activa    Boolean        @default(true)
+  items     PantallaItem[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model PantallaItem {
+  id          Int           @id @default(autoincrement())
+  pantalla    Pantalla      @relation(fields: [pantallaId], references: [id], onDelete: Cascade)
+  pantallaId  Int
+  tipo        TipoContenido
+  url         String
+  titulo      String?
+  duracionSeg Int           @default(10) // imágenes y webs; el video dura lo que dura
+  orden       Int           @default(0)
+  activo      Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+
+  @@index([pantallaId, orden])
 }
